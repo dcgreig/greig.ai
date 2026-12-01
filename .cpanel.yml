@@ -1,0 +1,4 @@
+---
+deployment:
+  tasks:
+    - /usr/bin/python3 -I /home3/dgreig/repositories/greig.ai/.github/site/cpanel_deploy.py

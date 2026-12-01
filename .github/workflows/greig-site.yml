@@ -1,0 +1,62 @@
+name: greig.ai site release
+run-name: greig:${{ inputs.site }}:${{ inputs.mode }}:${{ inputs.release }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      site:
+        type: choice
+        required: true
+        options:
+          - mairi
+          - metis
+          - moneta
+          - ariadne
+          - hestia
+          - staats
+      mode:
+        type: choice
+        required: true
+        default: preflight
+        options:
+          - preflight
+          - publish
+          - rollback
+      release:
+        type: string
+        required: true
+        default: empty
+      expected:
+        type: string
+        required: true
+        default: empty
+
+permissions:
+  contents: read
+
+concurrency:
+  group: greig-cpanel-main
+  queue: max
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    environment: greig-${{ inputs.site }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Deploy and verify static release
+        run: node .github/site/deploy.mjs
+        env:
+          GREIG_SITE: ${{ inputs.site }}
+          GREIG_MODE: ${{ inputs.mode }}
+          GREIG_RELEASE: ${{ inputs.release }}
+          GREIG_EXPECTED: ${{ inputs.expected }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GREIG_RELEASE_KEY: ${{ secrets.GREIG_RELEASE_KEY }}
+          HOSTGATOR_SSH_KEY: ${{ secrets.HOSTGATOR_SSH_KEY }}
+          HOSTGATOR_KNOWN_HOSTS: ${{ secrets.HOSTGATOR_KNOWN_HOSTS }}
