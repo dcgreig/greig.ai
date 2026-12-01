@@ -166,7 +166,7 @@ def verify_public(site, release, previous, files):
         suffix = "" if name == INDEX else quote(name)
         budget = deadline - time.monotonic()
         check(budget > 0, "public_verification_timed_out")
-        request = Request(f"https://{site}.greig.ai/{suffix}", headers={"Cache-Control": "no-cache"})
+        request = Request(f"https://{site}.greig.ai/{suffix}", headers={"Cache-Control": "no-cache", "User-Agent": "greig.ai-deploy/1.0"})
         try:
             response = build_opener(NoRedirect).open(request, timeout=min(10, budget))
         except HTTPError as error:
