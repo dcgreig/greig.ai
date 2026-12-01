@@ -46,7 +46,8 @@ def apache(site, active, previous, receipt):
     check(site in SITES and pointer_id(active) and pointer_id(previous), "invalid_host_pointer")
     check(receipt == "pending" or REQUEST_ID.fullmatch(receipt), "invalid_request_receipt")
     destination = f".greig-releases/{active}"
-    routes = ["RewriteRule ^ - [R=404,END]"] if active == "empty" else [
+    # HostGator's inherited 404 document drops the deployment headers.
+    routes = ["ErrorDocument 404 default", "RewriteRule ^ - [R=404,END]"] if active == "empty" else [
         f"RewriteRule ^$ {destination}/index.html [END]",
         f"RewriteRule ^([A-Za-z0-9][A-Za-z0-9_/.-]*/)$ {destination}/$1index.html [END]",
         f"RewriteRule ^([A-Za-z0-9][A-Za-z0-9_/.-]*)$ {destination}/$1 [END]",
