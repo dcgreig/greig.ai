@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a19">
+  <meta name="description" content="A quiet garden between centuries. Enter carefully.">
+  <title>The Garden Between Centuries</title>
+  <style>
+    :root {
+      --ink: #e9ead8;
+      --muted: #aab4a3;
+      --deep: #0b1213;
+      --night: #111e1e;
+      --moss: #3b5a4a;
+      --moss-light: #739270;
+      --lichen: #d2c98b;
+      --rust: #b66f4c;
+      --paper: #e7dfc8;
+      --shadow: rgba(0,0,0,.48);
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--deep);
+      font-family: var(--sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .skip { position: absolute; left: -999px; top: 10px; z-index: 10; background: var(--paper); color: var(--deep); padding: .6rem 1rem; }
+    .skip:focus { left: 10px; }
+    .shell { position: relative; min-height: 100vh; overflow: hidden; }
+    .shell::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; z-index: 2;
+    }
+    .sky {
+      position: absolute; inset: 0 0 auto; height: 78vh; min-height: 620px; overflow: hidden;
+      background: radial-gradient(ellipse at 70% 10%, #304448 0, #1a2b2d 30%, #111e21 65%, #0c1516 100%);
+    }
+    .sky::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 34%, rgba(11,18,19,.35) 72%, var(--deep) 100%); }
+    .moon { position: absolute; width: 112px; height: 112px; right: 13%; top: 9%; border-radius: 50%; background: #e2dfb4; box-shadow: 0 0 70px rgba(220,222,169,.22), 0 0 13px rgba(220,222,169,.34); }
+    .moon::after { content: ''; position: absolute; width: 108px; height: 108px; left: 20px; top: -7px; border-radius: 50%; background: #263536; }
+    .stars { position: absolute; inset: 0; opacity: .78; background-image: radial-gradient(circle, #d7ddb7 0 1px, transparent 1.7px), radial-gradient(circle, #d7ddb7 0 .8px, transparent 1.5px); background-size: 181px 147px, 97px 121px; background-position: 13px 10px, 37px 49px; }
+    .ridge { position: absolute; bottom: 16%; left: -5%; width: 110%; height: 28%; background: #101b1b; clip-path: polygon(0 58%, 8% 49%, 14% 61%, 24% 30%, 33% 54%, 42% 42%, 48% 62%, 59% 24%, 65% 51%, 74% 38%, 82% 53%, 90% 32%, 100% 48%, 100% 100%, 0 100%); opacity: .9; }
+    .hill { position: absolute; bottom: -6%; left: -10%; width: 120%; height: 27%; background: #0d1716; border-radius: 50% 50% 0 0 / 35% 35% 0 0; }
+    .tree-line { position: absolute; bottom: 13%; left: 0; width: 100%; height: 30%; opacity: .85; background: #0d1716; clip-path: polygon(0 86%, 2% 40%, 4% 76%, 7% 21%, 9% 70%, 11% 34%, 14% 71%, 16% 12%, 18% 74%, 21% 34%, 24% 78%, 26% 22%, 29% 74%, 32% 45%, 35% 72%, 38% 29%, 41% 78%, 44% 39%, 47% 73%, 50% 18%, 53% 77%, 56% 33%, 59% 76%, 62% 25%, 65% 75%, 68% 41%, 71% 76%, 74% 18%, 77% 73%, 80% 33%, 83% 76%, 86% 25%, 89% 77%, 92% 40%, 95% 72%, 98% 21%, 100% 80%, 100% 100%, 0 100%); }
+    header { position: relative; z-index: 3; max-width: 1240px; margin: auto; padding: 27px 5vw 0; display: flex; align-items: center; justify-content: space-between; }
+    .mark { display: flex; gap: 12px; align-items: center; letter-spacing: .17em; text-transform: uppercase; font-size: .69rem; color: var(--lichen); }
+    .mark-symbol { width: 31px; height: 31px; border: 1px solid rgba(210,201,139,.7); border-radius: 50%; display: grid; place-items: center; font-family: var(--serif); font-size: 1.05rem; color: var(--paper); }
+    nav { display: flex; gap: 23px; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: #bac4b3; }
+    nav a { transition: color .2s; }
+    nav a:hover, nav a:focus-visible { color: var(--lichen); }
+    .hero { position: relative; z-index: 3; max-width: 1240px; min-height: 690px; margin: auto; padding: 125px 5vw 140px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, .8fr); gap: 7vw; align-items: center; }
+    .eyebrow { color: var(--lichen); letter-spacing: .2em; text-transform: uppercase; font-size: .68rem; margin: 0 0 24px; }
+    h1 { font: 400 clamp(3.2rem, 7.2vw, 7rem)/.91 var(--serif); letter-spacing: -.055em; max-width: 670px; margin: 0; text-wrap: balance; }
+    .lead { margin: 30px 0 0; max-width: 470px; color: #c4cdbd; font: 1.13rem/1.65 var(--serif); }
+    .hero-actions { display: flex; gap: 14px; align-items: center; margin-top: 35px; flex-wrap: wrap; }
+    .button { border: 1px solid rgba(210,201,139,.65); background: var(--lichen); color: #16211d; padding: 13px 18px; font-size: .74rem; letter-spacing: .13em; text-transform: uppercase; transition: transform .2s, background .2s, color .2s; }
+    .button:hover, .button:focus-visible { transform: translateY(-2px); background: #ece3aa; }
+    .button.ghost { background: transparent; color: var(--paper); border-color: rgba(231,223,200,.35); }
+    .button.ghost:hover, .button.ghost:focus-visible { background: rgba(231,223,200,.1); }
+    .hero-note { margin-top: 21px; color: #87968a; font-size: .74rem; letter-spacing: .03em; }
+    .gate-wrap { position: relative; min-height: 450px; display: grid; place-items: center; }
+    .gate-glow { position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(184,170,102,.17), transparent 68%); filter: blur(4px); }
+    .gate { position: relative; width: min(100%, 382px); aspect-ratio: .78; filter: drop-shadow(0 24px 33px rgba(0,0,0,.43)); }
+    .gate-arch { position: absolute; inset: 7% 8% 0; background: #111a19; border: 13px solid #526257; border-bottom: 0; border-radius: 210px 210px 0 0; box-shadow: inset 11px 0 0 #263a34, inset -9px 0 0 #374a40; }
+    .gate-arch::before { content: ''; position: absolute; inset: 17px 17px 0; border: 1px solid rgba(210,201,139,.32); border-bottom: 0; border-radius: 190px 190px 0 0; }
+    .gate-door { position: absolute; left: 18%; right: 18%; bottom: 0; height: 65%; background: repeating-linear-gradient(90deg, #1b2927 0 13px, #263b34 14px 16px, #14201f 17px 30px); border: 2px solid #77826b; border-bottom: 0; border-radius: 180px 180px 0 0; overflow: hidden; }
+    .gate-door::after { content: ''; position: absolute; inset: 0; opacity: .24; background: repeating-linear-gradient(177deg, transparent 0 29px, #d2c98b 30px 31px, transparent 32px 63px); }
+    .hinge { position: absolute; width: 24px; height: 24px; background: var(--lichen); border-radius: 50%; bottom: 36%; left: 49%; z-index: 2; box-shadow: 0 0 0 7px rgba(210,201,139,.11); }
+    .ivy { position: absolute; z-index: 3; inset: 8% 2% 0; border-radius: 200px 200px 0 0; border-left: 4px dotted #6c875c; border-right: 4px dotted #6c875c; transform: rotate(2deg); opacity: .75; }
+    .ivy::before, .ivy::after { content: '✦'; position: absolute; color: #8eaa6a; font-size: 17px; }
+    .ivy::before { top: 26%; left: -12px; } .ivy::after { top: 56%; right: -14px; }
+    .gate-caption { position: absolute; right: -5%; bottom: 1%; transform: rotate(-5deg); color: #d2c98b; font: 1.06rem var(--serif); }
+    .section { position: relative; z-index: 3; background: var(--paper); color: #263329; padding: 104px 5vw 115px; }
+    .section-inner { max-width: 1120px; margin: auto; }
+    .section-kicker { color: #647862; letter-spacing: .2em; text-transform: uppercase; font-size: .66rem; margin-bottom: 14px; }
+    .section h2 { font: 400 clamp(2.3rem, 4.7vw, 4.7rem)/.94 var(--serif); letter-spacing: -.045em; max-width: 680px; margin: 0; }
+    .intro-row { display: flex; justify-content: space-between; gap: 40px; align-items: end; margin-bottom: 59px; }
+    .intro-copy { max-width: 330px; color: #586656; font: 1rem/1.65 var(--serif); margin: 0; }
+    .objects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .object { position: relative; min-height: 300px; padding: 27px 25px; border: 1px solid rgba(50,73,56,.22); background: rgba(255,255,255,.25); overflow: hidden; transition: transform .25s, background .25s; }
+    .object:hover { transform: translateY(-5px); background: rgba(255,255,255,.53); }
+    .object-number { display: block; color: #7b876d; font-size: .65rem; letter-spacing: .16em; }
+    .object h3 { font: 400 1.75rem/1 var(--serif); margin: 74px 0 13px; }
+    .object p { color: #617060; font-size: .88rem; line-height: 1.6; margin: 0; max-width: 240px; }
+    .object-art { position: absolute; right: -6px; top: 21px; width: 115px; height: 102px; opacity: .65; }
+    .object-art.stone { border-radius: 53% 46% 31% 38%; background: linear-gradient(140deg, #7b8069, #373f36); transform: rotate(13deg); box-shadow: inset 13px 9px 0 rgba(202,195,135,.14), -9px 12px 0 rgba(56,75,58,.1); }
+    .object-art.leaf { width: 90px; right: 28px; border-radius: 90% 0 90% 0; background: linear-gradient(135deg, #3d644e, #9aa66d); transform: rotate(34deg); }
+    .object-art.leaf::after { content: ''; position: absolute; height: 2px; width: 105px; background: #3f5b45; transform: rotate(-38deg); top: 62px; left: -14px; }
+    .object-art.key { width: 83px; height: 83px; right: 27px; border: 7px solid #a67c43; border-radius: 50%; transform: rotate(22deg); }
+    .object-art.key::after { content: ''; position: absolute; width: 8px; height: 90px; background: #a67c43; right: -47px; top: 53px; transform: rotate(-45deg); box-shadow: 15px 25px 0 -2px #a67c43; }
+    .quote-band { background: #172521; color: var(--paper); padding: 102px 5vw; position: relative; overflow: hidden; }
+    .quote-band::before { content: '“'; position: absolute; font: 26rem/1 var(--serif); color: rgba(210,201,139,.08); left: -10px; top: 20px; }
+    blockquote { max-width: 890px; margin: auto; position: relative; font: clamp(2rem, 4vw, 4.5rem)/1.05 var(--serif); letter-spacing: -.04em; }
+    cite { display: block; font: .69rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--lichen); margin-top: 29px; font-style: normal; }
+    .explore { background: #0d1716; padding: 110px 5vw 90px; color: var(--ink); }
+    .explore-inner { max-width: 1120px; margin: auto; display: grid; grid-template-columns: .75fr 1.25fr; gap: 9vw; align-items: center; }
+    .explore h2 { font: 400 clamp(2.5rem, 5vw, 5rem)/.92 var(--serif); letter-spacing: -.05em; margin: 0 0 25px; }
+    .explore p { color: var(--muted); max-width: 320px; }
+    .map { position: relative; min-height: 400px; border: 1px solid rgba(210,201,139,.26); background: radial-gradient(circle at 53% 51%, rgba(118,145,112,.14), transparent 37%), #101d1b; clip-path: polygon(7% 9%, 86% 0, 100% 26%, 94% 90%, 23% 100%, 0 71%); }
+    .map::before { content: ''; position: absolute; inset: 32px; border: 1px dashed rgba(210,201,139,.26); transform: rotate(-7deg); }
+    .map-line { position: absolute; left: 16%; top: 59%; width: 66%; height: 1px; background: rgba(210,201,139,.45); transform: rotate(-24deg); transform-origin: left; }
+    .map-line.two { left: 50%; top: 30%; width: 42%; transform: rotate(81deg); }
+    .map-place { position: absolute; z-index: 1; border: 0; color: var(--paper); background: transparent; text-align: left; font: .82rem var(--serif); padding: 10px; }
+    .map-place span { display: block; width: 11px; height: 11px; background: var(--lichen); border-radius: 50%; margin-bottom: 8px; box-shadow: 0 0 0 5px rgba(210,201,139,.12); }
+    .map-place:hover span, .map-place:focus-visible span { background: var(--rust); }
+    .place-gate { left: 14%; top: 52%; } .place-briar { left: 66%; top: 17%; } .place-stone { left: 47%; top: 63%; } .place-pond { left: 72%; top: 73%; }
+    .map-note { position: absolute; right: 9%; bottom: 8%; color: #718273; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; }
+    footer { background: #0b1213; border-top: 1px solid rgba(210,201,139,.14); padding: 30px 5vw 40px; display: flex; justify-content: space-between; gap: 20px; color: #78887b; font-size: .72rem; letter-spacing: .06em; }
+    footer strong { color: var(--lichen); font-weight: 400; }
+    .modal-backdrop { display: none; position: fixed; z-index: 20; inset: 0; padding: 22px; background: rgba(3,8,8,.8); place-items: center; }
+    .modal-backdrop.open { display: grid; }
+    .modal { max-width: 530px; width: 100%; padding: 37px; background: var(--paper); color: #263329; box-shadow: 0 22px 70px #000; position: relative; }
+    .modal h2 { font: 400 2.4rem/.95 var(--serif); margin: 5px 0 17px; }
+    .modal p { color: #556654; font: 1rem/1.65 var(--serif); }
+    .modal small { color: #75816f; font-size: .68rem; letter-spacing: .13em; text-transform: uppercase; }
+    .close { position: absolute; right: 14px; top: 10px; background: transparent; border: 0; font-size: 1.7rem; color: #607060; }
+    :focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+    @media (max-width: 760px) {
+      header { padding-top: 19px; } nav { gap: 11px; font-size: .61rem; } .hero { padding-top: 87px; display: block; min-height: 800px; } .lead { font-size: 1rem; } .gate-wrap { min-height: 360px; margin-top: 35px; } .gate { width: 290px; } .gate-caption { right: 0; } .moon { right: -1%; top: 10%; width: 78px; height: 78px; } .moon::after { width: 74px; height: 74px; left: 15px; top: -5px; } .sky { min-height: 800px; } .section { padding-top: 78px; padding-bottom: 80px; } .intro-row { display: block; } .intro-copy { margin-top: 23px; } .objects { grid-template-columns: 1fr; } .object { min-height: 245px; } .object h3 { margin-top: 54px; } .explore { padding-top: 80px; } .explore-inner { display: block; } .map { min-height: 370px; margin-top: 52px; } footer { display: block; } footer span { display: block; margin-top: 9px; } }
+    @media (prefers-reduced-motion: no-preference) { .gate { animation: settle 8s ease-in-out infinite; } .moon { animation: moon 10s ease-in-out infinite alternate; } @keyframes settle { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-5px) rotate(.5deg); } } @keyframes moon { from { transform: translateY(0); } to { transform: translateY(8px); } } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#grounds">Skip to the grounds</a>
+  <div class="shell">
+    <div class="sky" aria-hidden="true"><div class="stars"></div><div class="moon"></div><div class="ridge"></div><div class="tree-line"></div><div class="hill"></div></div>
+    <header>
+      <a class="mark" href="#top" aria-label="The Garden Between Centuries home"><span class="mark-symbol">✦</span><span>Keeper's corner</span></a>
+      <nav aria-label="Primary navigation"><a href="#grounds">The grounds</a><a href="#map">A rough map</a></nav>
+    </header>
+    <main id="top">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">A private garden for curious strangers</p>
+          <h1 id="title">The garden between centuries.</h1>
+          <p class="lead">There is a gate in the hedge that was not there yesterday. The sensible thing is to leave it alone. The sensible thing has never been the whole story.</p>
+          <div class="hero-actions"><button class="button" id="enterButton">Enter the grounds</button><a class="button ghost" href="#grounds">Look around first</a></div>
+          <p class="hero-note">No password. No appointment. Do not move the large stone.</p>
+        </div>
+        <div class="gate-wrap" aria-hidden="true"><div class="gate-glow"></div><div class="gate"><div class="gate-arch"></div><div class="gate-door"></div><div class="ivy"></div><div class="hinge"></div><div class="gate-caption">mind the threshold</div></div></div>
+      </section>
+      <section class="section" id="grounds" aria-labelledby="grounds-title">
+        <div class="section-inner">
+          <div class="intro-row"><div><p class="section-kicker">Three things found nearby</p><h2 id="grounds-title">The grounds keep their own counsel.</h2></div><p class="intro-copy">A garden is not a picture. It is a conversation carried on slowly, in weather, roots, patience, and the occasional poor decision.</p></div>
+          <div class="objects">
+            <article class="object"><span class="object-number">01 / underneath</span><div class="object-art stone" aria-hidden="true"></div><h3>The patient stone</h3><p>It has been here longer than the path, and is in no hurry to explain the arrangement.</p></article>
+            <article class="object"><span class="object-number">02 / above the wall</span><div class="object-art leaf" aria-hidden="true"></div><h3>A leaf with plans</h3><p>It turned up from the north garden. It is either a message or simply very good at being carried.</p></article>
+            <article class="object"><span class="object-number">03 / in the lock</span><div class="object-art key" aria-hidden="true"></div><h3>The spare key</h3><p>There is no corresponding door. This is not considered a problem by the key.</p></article>
+          </div>
+        </div>
+      </section>
+      <section class="quote-band"><blockquote>“A thing may be mysterious without being important. A thing may be important without making a spectacle of itself.”<cite>— a note found beside the spade</cite></blockquote></section>
+      <section class="explore" id="map" aria-labelledby="map-title">
+        <div class="explore-inner"><div><p class="section-kicker">Chart, approximately</p><h2 id="map-title">A rough map of the possible.</h2><p>Choose a place. The map will tell you one small thing. It will not tell you where you are.</p></div><div class="map" role="group" aria-label="Illustrated map with four places"><div class="map-line"></div><div class="map-line two"></div><button class="map-place place-gate" data-place="gate"><span></span>The gate</button><button class="map-place place-briar" data-place="briar"><span></span>The briar room</button><button class="map-place place-stone" data-place="stone"><span></span>The standing stone</button><button class="map-place place-pond" data-place="pond"><span></span>The dark pond</button><div class="map-note">scale: unreliable</div></div></div>
+      </section>
+    </main>
+    <footer><strong>THE GARDEN BETWEEN CENTURIES</strong><span>Built for wandering. Maintained by weather.</span></footer>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeButton" aria-label="Close">×</button><small id="modalKicker">The threshold</small><h2 id="modalTitle">Come in, then.</h2><p id="modalText">The path is damp, the latch is old, and the night is behaving as though it knows your name. Walk slowly. Notice what does not belong.</p><button class="button" id="modalAction">I will look closely</button></div></div>
+  <script>
+    const backdrop = document.getElementById('modalBackdrop');
+    const title = document.getElementById('modalTitle');
+    const kicker = document.getElementById('modalKicker');
+    const text = document.getElementById('modalText');
+    const close = document.getElementById('closeButton');
+    const places = {
+      gate: ['The threshold', 'Come in, then.', 'The path is damp, the latch is old, and the night is behaving as though it knows your name. Walk slowly. Notice what does not belong.'],
+      briar: ['North wall / 11:40', 'The briar room', 'Nothing grows here in a straight line. This is usually blamed on the soil, though the soil has declined to comment.'],
+      stone: ['No measured distance', 'The standing stone', 'The stone is not lost. It is exactly where it means to be. Whether that is the same thing as where it ought to be remains under review.'],
+      pond: ['Water, mostly', 'The dark pond', 'There is a reflection beneath the reflection. Do not lean too far over the edge; curiosity is admirable, but balance is a form of wisdom.']
+    };
+    function openModal(key) { const item = places[key]; kicker.textContent = item[0]; title.textContent = item[1]; text.textContent = item[2]; backdrop.classList.add('open'); close.focus(); }
+    function closeModal() { backdrop.classList.remove('open'); }
+    document.getElementById('enterButton').addEventListener('click', () => openModal('gate'));
+    document.getElementById('modalAction').addEventListener('click', closeModal);
+    close.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    document.querySelectorAll('.map-place').forEach(button => button.addEventListener('click', () => openModal(button.dataset.place)));
+  </script>
+</body>
+</html>

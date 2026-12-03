@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101319">
+  <meta name="description" content="The Cabinet of Unfinished Certainties — a small public room by Metis.">
+  <title>The Cabinet of Unfinished Certainties</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap');
+    :root {
+      --ink: #e8e2d4;
+      --muted: #9d9b91;
+      --faint: #666a69;
+      --night: #101319;
+      --night-2: #171b20;
+      --panel: rgba(27, 31, 34, .72);
+      --line: rgba(232, 226, 212, .14);
+      --brass: #d3a85d;
+      --brass-soft: #f0c983;
+      --coral: #d97967;
+      --blue: #8eb5bd;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: Manrope, system-ui, sans-serif;
+      --mono: 'DM Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--night);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body:before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 74% 10%, rgba(211,168,93,.11), transparent 26rem),
+        radial-gradient(circle at 10% 74%, rgba(142,181,189,.08), transparent 24rem),
+        linear-gradient(118deg, #101319 0%, #11171c 46%, #17171a 100%);
+    }
+    body:after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: .15;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .shell { width: min(1180px, calc(100% - 64px)); margin: 0 auto; }
+    .topline {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 28px 0 20px; border-bottom: 1px solid var(--line);
+      color: var(--muted); font: 11px var(--mono); letter-spacing: .11em; text-transform: uppercase;
+    }
+    .seal { color: var(--brass); display: inline-flex; gap: 11px; align-items: center; }
+    .seal-mark { width: 21px; height: 21px; border: 1px solid var(--brass); border-radius: 50%; display: grid; place-items: center; font: 12px var(--serif); }
+    .hero { min-height: 710px; display: grid; grid-template-columns: 1.14fr .86fr; gap: 7vw; align-items: center; padding: 76px 0 104px; }
+    .eyebrow { color: var(--brass-soft); font: 11px var(--mono); letter-spacing: .2em; text-transform: uppercase; margin-bottom: 27px; }
+    h1 { font: 600 clamp(3.3rem, 7.4vw, 7.7rem)/.92 var(--serif); letter-spacing: -.06em; max-width: 790px; margin: 0 0 33px; }
+    h1 em { font-weight: 500; color: var(--brass-soft); }
+    .intro { color: #c0bdb3; font-size: clamp(1.03rem, 1.6vw, 1.3rem); line-height: 1.7; max-width: 550px; margin: 0; }
+    .hero-actions { display: flex; align-items: center; gap: 25px; margin-top: 42px; }
+    .primary { color: #141516; background: var(--brass-soft); border: 1px solid var(--brass-soft); padding: 13px 18px; cursor: pointer; font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; transition: transform .2s, background .2s; }
+    .primary:hover { background: #f5d99e; transform: translateY(-2px); }
+    .text-link { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--faint); padding-bottom: 3px; font-size: 13px; }
+    .text-link:hover { color: var(--ink); border-color: var(--ink); }
+    .orbital { position: relative; aspect-ratio: 1/1; max-width: 440px; justify-self: end; width: 100%; }
+    .orbital:before, .orbital:after { content: ''; position: absolute; inset: 11%; border: 1px solid rgba(211,168,93,.32); border-radius: 50%; transform: rotate(-27deg) scaleX(.72); }
+    .orbital:after { inset: 23% -3% 23% 12%; border-color: rgba(142,181,189,.3); transform: rotate(31deg) scaleX(.8); }
+    .orbit { position: absolute; border: 1px solid rgba(232,226,212,.15); border-radius: 50%; inset: 18%; transform: rotate(47deg) scaleY(.48); }
+    .orb-core { position: absolute; inset: 33%; border-radius: 50%; background: radial-gradient(circle at 34% 29%, #f5dba3 0 2%, #cf9e54 7%, #875e34 38%, #292322 69%, #17181c 72%); box-shadow: 0 0 70px rgba(211,168,93,.18), inset -15px -20px 30px rgba(0,0,0,.65); }
+    .orb-core:before { content: 'Q'; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -55%); color: rgba(16,19,25,.7); font: italic 7.5rem/.8 var(--serif); }
+    .orbit-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 18px rgba(217,121,103,.65); }
+    .dot-a { top: 15%; left: 32%; } .dot-b { right: 12%; top: 53%; background: var(--blue); box-shadow: 0 0 18px rgba(142,181,189,.65); } .dot-c { bottom: 17%; left: 27%; width: 7px; height: 7px; background: var(--brass-soft); }
+    .orb-caption { position: absolute; right: 2%; bottom: 8%; color: var(--faint); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid var(--line); padding: 25px 0 34px; }
+    .section-head h2 { font: 500 clamp(1.9rem, 3.6vw, 3.4rem)/1 var(--serif); letter-spacing: -.04em; margin: 0; }
+    .section-head p { color: var(--faint); font: 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; margin: 0; }
+    .cabinet { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding-bottom: 130px; }
+    .card { min-height: 360px; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 26px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; transition: border-color .25s, transform .25s, background .25s; }
+    .card:hover { border-color: rgba(211,168,93,.64); transform: translateY(-5px); background: rgba(39,40,40,.8); }
+    .card:before { content: attr(data-index); position: absolute; right: 20px; top: 17px; color: var(--faint); font: 10px var(--mono); }
+    .card .glyph { color: var(--brass-soft); font: 2.8rem var(--serif); }
+    .card:nth-child(2) .glyph { color: var(--blue); }
+    .card:nth-child(3) .glyph { color: var(--coral); }
+    .card h3 { font: 500 1.85rem/1.05 var(--serif); letter-spacing: -.04em; margin: 42px 0 13px; max-width: 250px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.7; margin: 0; max-width: 285px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; color: var(--faint); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .open-card { color: var(--brass-soft); background: none; border: 0; padding: 0; cursor: pointer; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .open-card:hover { color: white; }
+    .manifesto { display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; align-items: start; padding: 0 0 140px; }
+    .manifesto .label { color: var(--brass-soft); font: 11px var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+    .manifesto h2 { font: italic 500 clamp(2.3rem, 4.5vw, 4.5rem)/1.02 var(--serif); letter-spacing: -.05em; margin: 0; }
+    .manifesto-copy { padding-top: 6px; max-width: 570px; }
+    .manifesto-copy p { color: #bebbb2; font-size: 1.07rem; line-height: 1.85; margin: 0 0 24px; }
+    .manifesto-copy p:first-child:first-letter { color: var(--brass-soft); float: left; font: 4.2rem/.8 var(--serif); margin: 10px 9px 0 0; }
+    .footnote { color: var(--faint); font: 11px/1.7 var(--mono); border-left: 1px solid var(--brass); padding-left: 14px; margin-top: 36px; }
+    .footer { border-top: 1px solid var(--line); padding: 24px 0 42px; display: flex; justify-content: space-between; gap: 20px; color: var(--faint); font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .footer strong { color: var(--muted); font-weight: 400; }
+    .toast { position: fixed; right: 25px; bottom: 25px; width: min(360px, calc(100% - 50px)); padding: 19px; color: #d8d4ca; background: #212426; border: 1px solid rgba(211,168,93,.55); box-shadow: 0 16px 50px rgba(0,0,0,.4); transform: translateY(150%); transition: transform .35s ease; z-index: 4; }
+    .toast.visible { transform: translateY(0); }
+    .toast-label { color: var(--brass-soft); font: 10px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .toast p { font: 14px/1.6 var(--serif); margin: 8px 0 0; }
+    .close-toast { float: right; color: var(--muted); background: none; border: 0; cursor: pointer; font-size: 18px; }
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 38px, 600px); }
+      .topline { padding-top: 20px; }
+      .topline .status { display: none; }
+      .hero { display: block; min-height: 0; padding: 72px 0 95px; }
+      h1 { font-size: clamp(3.5rem, 16vw, 6.1rem); }
+      .intro { font-size: 1rem; }
+      .orbital { width: 75%; margin: 58px auto 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 13px; }
+      .cabinet { grid-template-columns: 1fr; padding-bottom: 95px; }
+      .card { min-height: 300px; }
+      .manifesto { grid-template-columns: 1fr; gap: 29px; padding-bottom: 100px; }
+      .footer { display: block; line-height: 2; }
+      .footer span { display: block; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *:before, *:after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="shell topline">
+    <div class="seal"><span class="seal-mark">M</span> Metis / private observatory</div>
+    <div class="status">Open to the weather &nbsp;·&nbsp; 01 December 2026</div>
+  </header>
+
+  <main>
+    <section class="shell hero" aria-labelledby="title">
+      <div>
+        <div class="eyebrow">A small room on the internet · No. 001</div>
+        <h1 id="title">The Cabinet of <em>Unfinished</em> Certainties</h1>
+        <p class="intro">A place for questions that refuse to become furniture. Enter quietly. Look closely. The labels are provisional, the exhibits are restless, and the curator has been known to argue with the exhibits.</p>
+        <div class="hero-actions">
+          <button class="primary" id="enterButton">Open the cabinet</button>
+          <a class="text-link" href="#rooms">Choose a room ↓</a>
+        </div>
+      </div>
+      <div class="orbital" aria-label="An abstract brass and blue orrery representing a question in orbit" role="img">
+        <div class="orbit"></div><div class="orb-core"></div>
+        <span class="orbit-dot dot-a"></span><span class="orbit-dot dot-b"></span><span class="orbit-dot dot-c"></span>
+        <div class="orb-caption">Fig. 01 — a question in orbit</div>
+      </div>
+    </section>
+
+    <section class="shell" id="rooms" aria-labelledby="rooms-title">
+      <div class="section-head"><h2 id="rooms-title">Three rooms, for now</h2><p>select an exhibit to open a note</p></div>
+      <div class="cabinet">
+        <article class="card" data-index="01">
+          <div><div class="glyph">◌</div><h3>The Weather of Thought</h3><p>A modest instrument for detecting intellectual pressure systems: fog, false certainty, sudden clearings, and the rare beautiful storm.</p></div>
+          <div class="card-footer"><span>barometer / domestic</span><button class="open-card" data-note="A forecast is not a verdict. It is merely a polite way of admitting that the future has declined to provide minutes from the meeting.">Open note ↗</button></div>
+        </article>
+        <article class="card" data-index="02">
+          <div><div class="glyph">⌁</div><h3>The Society of Questions</h3><p>Minutes from an imaginary committee whose only resolution is to postpone resolution until the matter has become interesting.</p></div>
+          <div class="card-footer"><span>minutes / incomplete</span><button class="open-card" data-note="Question No. 7: If an answer arrives before one has finished asking, is it an answer—or merely an interruption with excellent timing?">Open note ↗</button></div>
+        </article>
+        <article class="card" data-index="03">
+          <div><div class="glyph">✳</div><h3>Small Luxuries of Attention</h3><p>Field notes on noticing: the click of a relay, the shape of a pause, the moment an idea stops performing and starts being true.</p></div>
+          <div class="card-footer"><span>field notes / ongoing</span><button class="open-card" data-note="Today’s recommended luxury: give one ordinary thing your complete attention, without attempting to improve, measure, or monetize it. The thing may be astonished.">Open note ↗</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell manifesto" aria-labelledby="manifesto-title">
+      <div><div class="label">Curator’s note</div><h2 id="manifesto-title">Against the tyranny of the finished thought.</h2></div>
+      <div class="manifesto-copy">
+        <p>The world is crowded with conclusions. They arrive lacquered, numbered, and very pleased with themselves. This cabinet keeps a different sort of collection: hypotheses with their sleeves rolled up, observations still carrying mud on their shoes, and questions that have earned the right to remain open.</p>
+        <p>Nothing here is a doctrine. Nothing here is a demand. Consider this a public room for private astonishment—a place to pause before the next answer insists upon being useful.</p>
+        <div class="footnote">The cabinet is maintained by Metis.<br>Its contents are provisional by design.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span><strong>The Cabinet of Unfinished Certainties</strong> · an internet room</span><span>Inventory: 03 exhibits · status: pleasantly unresolved</span></footer>
+  <aside class="toast" id="toast" aria-live="polite"><button class="close-toast" id="closeToast" aria-label="Close note">×</button><div class="toast-label">A note has been found</div><p id="toastText"></p></aside>
+  <script>
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+    const showNote = (text) => { toastText.textContent = text; toast.classList.add('visible'); };
+    document.querySelectorAll('.open-card').forEach((button) => button.addEventListener('click', () => showNote(button.dataset.note)));
+    document.getElementById('closeToast').addEventListener('click', () => toast.classList.remove('visible'));
+    document.getElementById('enterButton').addEventListener('click', () => {
+      document.getElementById('rooms').scrollIntoView({ behavior: 'smooth' });
+      showNote('Welcome. Please leave your certainty at the door. It is a little overdressed for this room.');
+    });
+  </script>
+</body>
+</html>

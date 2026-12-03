@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { spawnSync } from 'node:child_process';
 import { deploy, gitTransport } from './deploy.mjs';
 import { releaseOperation, seal, snapshot, unseal, validateFiles } from './release.mjs';
+import { recordSource } from './source.mjs';
 
 const entries = [
   { name: 'index.html', bytes: Buffer.from('<!doctype html><p>Synthetic release</p>') },
@@ -141,6 +142,7 @@ test('workflow preflight carries no site files and requires its own new native-h
       return 'fixture-commit';
     },
     load: () => assert.fail('a preflight never loads the creative draft'),
+    record: () => assert.fail('a preflight never records site source'),
     pointer: async () => {
       if (++checks < 3) return empty;
       return { ...empty, bootstrap: true, requestId: request.requestId };
@@ -154,6 +156,7 @@ test('workflow preflight carries no site files and requires its own new native-h
 test('workflow doubles checks the deployed bytes after publishing through the hook', async () => {
   const old = '1'.repeat(64);
   let request;
+  let verified = false;
   const current = { bootstrap: true, active: old, previous: 'empty' };
   const result = await deploy({ site: 'mairi', release: manifest.release, expected: old, mode: 'publish' }, {
     load: async () => entries,
@@ -162,8 +165,77 @@ test('workflow doubles checks the deployed bytes after publishing through the ho
     verify: async (pointer, files) => {
       assert.equal(pointer.previous, old);
       assert.deepEqual(files, entries);
+      verified = true;
+    },
+    record: (_scratch, release) => {
+      assert.equal(verified, true);
+      assert.deepEqual(release, { site: 'mairi', release: manifest.release, files: entries });
+      return 'source-commit';
     },
   });
   assert.equal(result.status, 'verified');
+  assert.equal(result.sourceCommit, 'source-commit');
   assert.equal(Buffer.from(request.files[0][1], 'base64').compare(entries[0].bytes), 0);
+});
+
+test('a source retry requires the current deployment receipt and verifies the live files again', async () => {
+  const expected = '1'.repeat(64);
+  const release = manifest.release;
+  const args = { site: 'mairi', mode: 'publish', release, expected };
+  const pointer = { bootstrap: true, active: release, previous: expected };
+  const inject = {
+    pointer: async () => pointer,
+    load: async () => entries,
+    push: () => assert.fail('a retry must never redeploy'),
+    verify: async () => { throw Error('public_file_mismatch'); },
+    record: () => assert.fail('a failed verification must never record source'),
+  };
+  await assert.rejects(deploy(args, inject), /stale_or_invalid_release_request/);
+  pointer.requestId = '46846977-875a-4b92-a51c-1d0344bb497a';
+  await assert.rejects(deploy(args, inject), /public_file_mismatch/);
+  const result = await deploy(args, { ...inject, verify: async () => {}, record: () => 'source-commit' });
+  assert.deepEqual(result, { status: 'verified', release, previous: expected, sourceCommit: 'source-commit' });
+});
+
+test('source commits replace only the selected site, preserve exact bytes, and can be replayed', t => {
+  const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'greig-source-test-'));
+  t.after(() => fs.rmSync(scratch, { recursive: true, force: true }));
+  const remote = path.join(scratch, 'github.git');
+  const git = (args, cwd = scratch) => {
+    const result = spawnSync('git', args, { cwd });
+    assert.equal(result.status, 0, result.stderr.toString());
+    return result.stdout;
+  };
+  git(['init', '-q', '--bare', '-b', 'main', remote]);
+  git(['init', '-q', '-b', 'main']);
+  for (const [name, content] of Object.entries({
+    'index.html': 'Apex', 'sites/metis/index.html': 'Metis', 'sites/mairi/old.css': 'Old',
+    '.gitattributes': '*.html text eol=lf\n',
+  })) {
+    fs.mkdirSync(path.dirname(path.join(scratch, name)), { recursive: true });
+    fs.writeFileSync(path.join(scratch, name), content);
+  }
+  git(['add', '.']);
+  git(['-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '-qm', 'initial']);
+  git(['push', remote, 'main']);
+  const edition = { name: 'v1/index.html', bytes: Buffer.from('<p>Original edition</p>\r\n') };
+  const asset = { name: 'v1/assets/image.png', bytes: Buffer.from([0, 255, 42]) };
+  const files = [...entries, edition, asset];
+  const request = { site: 'mairi', release: validateFiles(files).release, files };
+  const record = snapshot => recordSource(scratch, snapshot, {}, 'file://' + remote);
+  const first = record(request);
+  assert.equal(record(request), first);
+  const show = name => git(['show', `${first}:${name}`], remote);
+  assert.deepEqual(show('sites/mairi/v1/index.html'), edition.bytes);
+  assert.deepEqual(show('sites/mairi/v1/assets/image.png'), asset.bytes);
+  assert.equal(show('sites/metis/index.html').toString(), 'Metis');
+  assert.equal(show('index.html').toString(), 'Apex');
+  const paths = () => git(['ls-tree', '-r', '--name-only', 'main', '--', 'sites/mairi/'], remote).toString();
+  assert.doesNotMatch(paths(), /old\.css/);
+  const rollback = record({ ...request, release: manifest.release, files: entries });
+  assert.doesNotMatch(paths(), /v1\//);
+  assert.equal(git(['rev-parse', `${rollback}^`], remote).toString().trim(), first);
+  record({ ...request, release: 'empty', files: [] });
+  assert.equal(paths(), '');
+  assert.deepEqual(show('sites/mairi/v1/index.html'), edition.bytes);
 });

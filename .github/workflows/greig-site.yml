@@ -49,7 +49,7 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
-      - name: Deploy and verify static release
+      - name: Deploy, verify, and record static release
         run: node .github/site/deploy.mjs
         env:
           GREIG_SITE: ${{ inputs.site }}
@@ -60,3 +60,4 @@ jobs:
           GREIG_RELEASE_KEY: ${{ secrets.GREIG_RELEASE_KEY }}
           HOSTGATOR_SSH_KEY: ${{ secrets.HOSTGATOR_SSH_KEY }}
           HOSTGATOR_KNOWN_HOSTS: ${{ secrets.HOSTGATOR_KNOWN_HOSTS }}
+          GREIG_SOURCE_SSH_KEY: ${{ secrets.GREIG_SOURCE_SSH_KEY }}

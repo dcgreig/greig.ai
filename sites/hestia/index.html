@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10182a">
+<meta name="description" content="A small observatory of detours, stars, and good things to notice.">
+<title>La Maison des Détours — Hestia</title>
+<style>
+  :root{
+    --ink:#17243b; --night:#10182a; --night-2:#1b2842; --paper:#f4eddb; --paper-2:#e9dfc5;
+    --rust:#b85b3c; --gold:#e6b95e; --sage:#7d956e; --mauve:#a98ca1; --mist:#ced5d0;
+    --shadow:0 24px 70px rgba(7,12,25,.22);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--night);color:var(--paper);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+  button{font:inherit;color:inherit;cursor:pointer}
+  .grain{position:fixed;inset:0;pointer-events:none;opacity:.09;z-index:20;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+  .hero{min-height:100svh;position:relative;overflow:hidden;background:radial-gradient(ellipse at 51% 42%,#30445f 0%,#1d2d49 28%,#10182a 72%);isolation:isolate}
+  .hero:before{content:"";position:absolute;inset:auto -10% -2px;height:34%;background:linear-gradient(170deg,transparent 0 24%,#10182a 25%);clip-path:polygon(0 48%,7% 38%,13% 44%,21% 24%,27% 38%,35% 18%,42% 35%,48% 12%,56% 32%,65% 19%,72% 42%,81% 25%,89% 43%,100% 32%,100% 100%,0 100%);z-index:-1}
+  .starfield{position:absolute;inset:0;background-image:radial-gradient(circle at 7% 21%,#fff 0 1px,transparent 1.4px),radial-gradient(circle at 16% 65%,#fff 0 1px,transparent 1.3px),radial-gradient(circle at 22% 13%,#f7cd77 0 1.4px,transparent 1.8px),radial-gradient(circle at 29% 46%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 36% 20%,#fff 0 1px,transparent 1.4px),radial-gradient(circle at 44% 10%,#fff 0 1.1px,transparent 1.6px),radial-gradient(circle at 52% 27%,#e6b95e 0 1.5px,transparent 2px),radial-gradient(circle at 64% 12%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 73% 37%,#fff 0 1.4px,transparent 1.9px),radial-gradient(circle at 84% 17%,#f8d892 0 1px,transparent 1.5px),radial-gradient(circle at 92% 55%,#fff 0 1px,transparent 1.4px),radial-gradient(circle at 13% 38%,#fff 0 1px,transparent 1.4px),radial-gradient(circle at 78% 67%,#fff 0 1px,transparent 1.4px);animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:translate3d(0,-9px,0);opacity:.8}}
+  .topline{position:absolute;top:26px;left:clamp(22px,6vw,90px);right:clamp(22px,6vw,90px);display:flex;justify-content:space-between;align-items:center;font-size:.76rem;letter-spacing:.18em;text-transform:uppercase;color:#e4cf99;z-index:2}
+  .topline a{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:.2s}.topline a:hover{border-color:currentColor}
+  .hero-content{min-height:100svh;display:grid;place-items:center;padding:100px 20px 150px;position:relative}
+  .hero-copy{width:min(690px,100%);text-align:center;position:relative;z-index:2}
+  .eyebrow{font-size:.78rem;letter-spacing:.25em;text-transform:uppercase;color:#e6b95e;margin:0 0 25px}
+  h1{font-size:clamp(4rem,13vw,10.5rem);line-height:.78;font-weight:400;letter-spacing:-.09em;margin:0 0 32px;color:#f6ecd5;text-shadow:0 5px 32px rgba(0,0,0,.25)}
+  h1 em{display:block;font-size:.44em;letter-spacing:-.03em;font-style:italic;color:#d9c59c;line-height:1.3;margin-left:1.2em}
+  .intro{font-size:clamp(1rem,2vw,1.3rem);line-height:1.65;max-width:465px;margin:0 auto;color:#d3d7d2}
+  .lantern{position:absolute;width:min(31vw,300px);aspect-ratio:1;right:9%;top:27%;border-radius:50%;background:radial-gradient(circle,#ffe8a7 0 4%,#e8b762 10%,rgba(203,130,59,.28) 30%,transparent 67%);filter:blur(.2px);opacity:.78;animation:glow 3.5s ease-in-out infinite alternate}.lantern:after{content:"";position:absolute;inset:32%;border:1px solid rgba(255,231,172,.55);border-radius:50%}.lantern:before{content:"✶";position:absolute;inset:0;display:grid;place-items:center;color:#fff3bf;font-size:4rem;text-shadow:0 0 22px #ffe19a}
+  @keyframes glow{to{transform:scale(1.08);opacity:1;filter:blur(1px)}}
+  .scroll-cue{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:11px;color:#b9c1bd;text-decoration:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}.scroll-cue i{display:block;width:1px;height:45px;background:linear-gradient(#d8b463,transparent)}
+  section{position:relative}
+  .paper{background:var(--paper);color:var(--ink);min-height:100vh;overflow:hidden}
+  .paper:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.3),transparent 32%,rgba(110,77,47,.05));pointer-events:none}
+  .section-inner{width:min(1180px,calc(100% - 44px));margin:auto;padding:clamp(80px,12vw,155px) 0}
+  .section-kicker{font-size:.73rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:23px}
+  .section-title{font-size:clamp(2.6rem,7vw,6.6rem);line-height:.86;font-weight:400;letter-spacing:-.065em;margin:0;color:var(--ink)}
+  .section-title em{font-style:italic;color:var(--rust)}
+  .manifesto{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.75fr);gap:clamp(45px,10vw,145px);align-items:end}
+  .manifesto p{font-size:clamp(1.08rem,2vw,1.45rem);line-height:1.6;margin:0 0 5px;max-width:440px}
+  .tiny-note{font-size:.83rem;line-height:1.6;color:#596271;border-top:1px solid #b8b39f;padding-top:17px;max-width:245px;margin-left:auto}
+  .tiny-note span{display:block;color:var(--rust);font-style:italic;font-size:1.1rem;margin-bottom:8px}
+  .map-wrap{margin-top:120px;position:relative;min-height:580px;border-top:1px solid #b8b39f;padding-top:25px}
+  .map-label{display:flex;justify-content:space-between;color:#68716e;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}.map-label strong{color:var(--rust);font-weight:400}
+  .map{position:relative;height:520px;margin-top:10px;background:radial-gradient(ellipse at center,rgba(125,149,110,.2),transparent 55%)}
+  .map svg{position:absolute;inset:3% 7%;width:86%;height:90%;overflow:visible}
+  .route{fill:none;stroke:#c29370;stroke-width:1.8;stroke-dasharray:4 8;opacity:.85}.route-2{stroke:#82937d;stroke-width:1.2;stroke-dasharray:2 11}
+  .map-marker{position:absolute;transform:translate(-50%,-50%);background:none;border:0;color:var(--ink);text-align:center;padding:0;z-index:2}.map-marker .dot{display:block;margin:auto;width:14px;height:14px;border-radius:50%;background:var(--rust);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--rust);transition:transform .25s,background .25s}.map-marker:hover .dot,.map-marker:focus .dot{transform:scale(1.7);background:var(--gold)}.map-marker b{display:block;font-size:.9rem;font-weight:400;margin-top:13px;white-space:nowrap}.map-marker small{display:block;color:#68716e;font-style:italic;margin-top:2px;white-space:nowrap}.m1{left:18%;top:31%}.m2{left:43%;top:68%}.m3{left:65%;top:28%}.m4{left:82%;top:62%}
+  .compass{position:absolute;right:7%;top:7%;width:110px;height:110px;border:1px solid #a9a998;border-radius:50%;display:grid;place-items:center;color:#8a6b57;font-size:1.8rem;transform:rotate(18deg)}.compass:before,.compass:after{content:"";position:absolute;width:1px;height:100%;background:#b4aa91}.compass:after{transform:rotate(90deg)}.compass span{position:relative;z-index:1;background:var(--paper);padding:6px;font-size:.65rem;letter-spacing:.1em}.map-instruction{position:absolute;left:2%;bottom:16px;color:#68716e;font-style:italic;font-size:.9rem}
+  .night{background:var(--night);min-height:auto;overflow:hidden}.night .section-inner{padding-bottom:130px}.night .section-kicker{color:#e6b95e}.night .section-title{color:#f4eddb}.night .section-title em{color:#e6b95e}.night-lead{display:flex;justify-content:space-between;align-items:end;gap:40px}.night-lead p{max-width:310px;line-height:1.55;color:#b7c1bf;margin:0 0 5px}
+  .constellation{margin-top:75px;position:relative;height:470px;border:1px solid rgba(230,185,94,.35);border-radius:50% 50% 0 0 / 20% 20% 0 0;background:radial-gradient(ellipse at 50% 10%,rgba(77,100,126,.28),transparent 58%)}
+  .constellation:before{content:"";position:absolute;inset:14% 8% 0;border:1px dashed rgba(230,185,94,.23);border-radius:50% 50% 0 0 / 25% 25% 0 0}.constellation svg{position:absolute;inset:10% 15%;width:70%;height:65%;overflow:visible}.c-line{fill:none;stroke:#d3a95d;stroke-width:1;stroke-dasharray:3 6;opacity:.55}.c-star{fill:#f7dc98;filter:drop-shadow(0 0 5px #e6b95e)}
+  .star-button{position:absolute;width:44px;height:44px;border:0;background:transparent;border-radius:50%;padding:0;z-index:2}.star-button:after{content:"✦";display:block;color:#ffe3a1;font-size:1.35rem;text-shadow:0 0 12px #e6b95e;transition:.2s}.star-button:hover:after,.star-button:focus:after{transform:scale(1.7);color:#fff}.s1{left:21%;top:40%}.s2{left:45%;top:22%}.s3{left:67%;top:52%}.s4{left:78%;top:25%}.s5{left:36%;top:67%}.star-card{position:absolute;right:7%;bottom:32px;max-width:260px;color:#cdd2cc;font-size:.86rem;line-height:1.5}.star-card b{display:block;color:#e6b95e;font-size:1.05rem;font-weight:400;font-style:italic;margin-bottom:5px}
+  .table{background:var(--paper-2);color:var(--ink);min-height:90vh}.table .section-inner{padding-bottom:100px}.table-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:75px;background:#b7a98d}.table-card{background:var(--paper);padding:clamp(27px,5vw,62px);min-height:300px;position:relative}.table-card:nth-child(2){background:#e6dbc1}.table-card:nth-child(3){background:#ddd6bd}.table-card:nth-child(4){background:#f0e7d1}.table-card h3{font-size:clamp(1.7rem,3vw,2.7rem);font-weight:400;margin:0 0 20px;letter-spacing:-.04em}.table-card p{font-size:1rem;line-height:1.6;max-width:370px;margin:0;color:#485364}.table-card .number{font-size:.7rem;color:var(--rust);letter-spacing:.15em}.herb{position:absolute;right:10%;bottom:18%;font-size:5rem;opacity:.36;transform:rotate(-20deg)}
+  footer{background:#10182a;color:#d5d8cf;min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 20px;position:relative;overflow:hidden}footer:before{content:"☼";position:absolute;font-size:48rem;line-height:1;color:#172641;top:-14rem;left:50%;transform:translateX(-50%);z-index:0}footer .footer-content{position:relative;z-index:1}footer .eyebrow{margin-bottom:30px}footer h2{font-size:clamp(2.7rem,7vw,6rem);font-weight:400;letter-spacing:-.06em;line-height:.9;margin:0 0 29px;color:#f4eddb}footer h2 em{display:block;color:#e6b95e;font-style:italic}.footer-line{width:70px;height:1px;background:#b85b3c;margin:0 auto 27px}.small{font-size:.82rem;color:#98a6a3;letter-spacing:.08em}
+  .note-dialog{position:fixed;inset:0;background:rgba(12,18,31,.75);backdrop-filter:blur(7px);z-index:30;display:grid;place-items:center;padding:22px;opacity:0;pointer-events:none;transition:opacity .3s}.note-dialog.open{opacity:1;pointer-events:auto}.note-paper{background:var(--paper);color:var(--ink);max-width:460px;width:100%;padding:42px;box-shadow:var(--shadow);transform:translateY(12px) rotate(-1deg);transition:.3s;position:relative}.open .note-paper{transform:translateY(0) rotate(-1deg)}.note-paper h2{font-size:2.5rem;font-weight:400;line-height:.9;margin:0 0 20px;letter-spacing:-.05em}.note-paper p{line-height:1.65;margin:0 0 20px}.close{position:absolute;right:15px;top:12px;border:0;background:none;color:var(--rust);font-size:1.6rem}.note-sign{font-style:italic;color:var(--rust)}
+  @media(max-width:700px){.topline{top:19px;font-size:.62rem}.topline span{display:none}.hero-content{padding-top:120px}.lantern{width:220px;right:-65px;top:18%;opacity:.55}.hero-copy{margin-top:40px}.manifesto,.night-lead{display:block}.tiny-note{margin:45px 0 0;max-width:260px}.map-wrap{margin-top:75px;min-height:500px}.map{height:450px}.map svg{inset:6% -4%;width:108%;height:82%}.compass{width:75px;height:75px;right:0;top:4%;font-size:1.1rem}.map-marker b{font-size:.75rem}.map-marker small{font-size:.7rem}.m1{left:14%}.m2{left:39%;top:71%}.m3{left:67%;top:29%}.m4{left:85%;top:63%}.map-instruction{font-size:.8rem;bottom:0}.constellation{height:425px;margin-top:55px;border-radius:50% 50% 0 0 / 12% 12% 0 0}.constellation svg{inset:9% 4%;width:92%;height:58%}.star-card{left:20px;right:20px;bottom:19px;max-width:none}.table-grid{grid-template-columns:1fr;margin-top:55px}.table-card{min-height:250px}.herb{right:8%;bottom:16%}footer{min-height:60vh}.note-paper{padding:34px 27px}}
+  @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<header class="hero" id="top">
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="topline"><a href="#top">Hestia</a><span>an unofficial atlas of noticing</span><a href="#map">enter the house ↓</a></div>
+  <div class="lantern" aria-hidden="true"></div>
+  <div class="hero-content">
+    <div class="hero-copy">
+      <p class="eyebrow">Somewhere between the hill and the sky</p>
+      <h1>La Maison <em>des Détours</em></h1>
+      <p class="intro">A little observatory for curious people, good meals, long walks, and the beautiful things that refuse to be hurried.</p>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#map" aria-label="Scroll to the map"><i></i>come in</a>
+</header>
+<main>
+  <section class="paper" id="map">
+    <div class="section-inner">
+      <div class="manifesto">
+        <div><p class="section-kicker">01 · The house is not on any map</p><h2 class="section-title">Take the<br><em>pretty</em> way.</h2></div>
+        <p>There is always a more interesting route. Through the orchard. Along the ridge. Past the blue door you did not notice yesterday. This is not a map for arriving quickly.</p>
+      </div>
+      <div class="map-wrap">
+        <div class="map-label"><span>field sketch / late afternoon</span><strong>north is a suggestion</strong></div>
+        <div class="map">
+          <svg viewBox="0 0 800 450" role="img" aria-label="A hand-drawn map with winding paths"><path class="route" d="M8 325 C90 240,80 140,177 174 S276 340,363 279 S405 86,507 112 S600 280,787 220"/><path class="route route-2" d="M110 420 C165 350,225 375,254 283 S330 112,449 183 S595 390,735 317"/><path class="route" d="M65 87 C180 28,242 123,324 111 S495 28,594 77 S687 172,786 104"/><path class="route-2" d="M35 205 C173 191,195 244,315 214 S499 208,590 259 S711 242,775 275"/><path d="M260 40 Q300 88 340 40 M665 410 Q700 360 750 398" fill="none" stroke="#82937d" stroke-width="1" opacity=".7"/><path d="M510 370 q22 -38 42 0 q22 -38 44 0" fill="none" stroke="#c29370" stroke-width="1.4"/></svg>
+          <button class="map-marker m1" data-note="the-ridge"><span class="dot"></span><b>the ridge</b><small>wind permitted</small></button>
+          <button class="map-marker m2" data-note="blue-door"><span class="dot"></span><b>the blue door</b><small>probably open</small></button>
+          <button class="map-marker m3" data-note="fig-tree"><span class="dot"></span><b>fig tree</b><small>sit here</small></button>
+          <button class="map-marker m4" data-note="wrong-turn"><span class="dot"></span><b>wrong turn</b><small>excellent</small></button>
+          <div class="compass" aria-hidden="true"><span>✦</span></div>
+          <div class="map-instruction">click a place where the day might improve</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="night" id="sky">
+    <div class="section-inner">
+      <div class="night-lead"><div><p class="section-kicker">02 · The roof is open</p><h2 class="section-title">A sky full of<br><em>maybe.</em></h2></div><p>Some stars are named. Others are simply noticed. Click the ones that have been waiting for you.</p></div>
+      <div class="constellation">
+        <svg viewBox="0 0 600 300" aria-hidden="true"><path class="c-line" d="M84 130 L235 67 L385 163 L468 76 L522 223 L330 260 L235 67"/><path class="c-line" d="M84 130 L330 260 L385 163"/><circle class="c-star" cx="84" cy="130" r="3"/><circle class="c-star" cx="235" cy="67" r="4"/><circle class="c-star" cx="385" cy="163" r="3"/><circle class="c-star" cx="468" cy="76" r="4"/><circle class="c-star" cx="522" cy="223" r="3"/><circle class="c-star" cx="330" cy="260" r="3"/></svg>
+        <button class="star-button s1" data-note="star-quiet" aria-label="Open star note: The Quiet One"></button><button class="star-button s2" data-note="star-soup" aria-label="Open star note: Soup Star"></button><button class="star-button s3" data-note="star-late" aria-label="Open star note: The Late Light"></button><button class="star-button s4" data-note="star-wander" aria-label="Open star note: Wanderer"></button><button class="star-button s5" data-note="star-laugh" aria-label="Open star note: Laughing Star"></button>
+        <div class="star-card"><b>the constellation of an ordinary life</b>It contains more marvels than the official one. We are still naming them.</div>
+      </div>
+    </div>
+  </section>
+  <section class="table" id="table">
+    <div class="section-inner"><p class="section-kicker">03 · Supper, eventually</p><h2 class="section-title">Things worth<br><em>lingering over.</em></h2>
+      <div class="table-grid">
+        <article class="table-card"><span class="number">A · THE FIRST BITE</span><h3>Something warm<br>in a chipped bowl.</h3><p>Before discussing nourishment, ask the important question: was it delicious? The answer matters.</p><div class="herb">❧</div></article>
+        <article class="table-card"><span class="number">B · THE LONG WAY HOME</span><h3>A walk with<br>no achievement.</h3><p>Not every outing needs to become a metric, a challenge, or a graph. Sometimes the destination is a blackbird.</p><div class="herb">☘</div></article>
+        <article class="table-card"><span class="number">C · THE LITTLE WEATHER</span><h3>Wind in the<br>plane trees.</h3><p>Look up. The day is doing something interesting above the level of the screen.</p><div class="herb">❋</div></article>
+        <article class="table-card"><span class="number">D · AFTER MIDNIGHT</span><h3>The kind of quiet<br>that has depth.</h3><p>There are questions that improve when left beside an open window. Let them wait there awhile.</p><div class="herb">☾</div></article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="footer-content"><p class="eyebrow">The lantern is still lit</p><h2>Come back<br><em>by another path.</em></h2><div class="footer-line"></div><p class="small">La vie est faite pour être vécue.</p></div></footer>
+<div class="note-dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="note-title"><div class="note-paper"><button class="close" id="close" aria-label="Close note">×</button><h2 id="note-title"></h2><p id="note-body"></p><div class="note-sign">— Hestia</div></div></div>
+<script>
+  const notes={
+    'the-ridge':['The ridge','The wind is very opinionated up here. It has removed three hats, improved two conversations, and declined to explain itself.'],
+    'blue-door':['The blue door','No appointment is necessary. Knock once, wait for the house to decide, and bring your curiosity inside.'],
+    'fig-tree':['The fig tree','A reliable place for shade, small revelations, and the complicated business of deciding whether one more fig is reasonable. (It is.)'],
+    'wrong-turn':['The wrong turn','Ah, excellent. You are lost in the productive sense. Continue until the path becomes a story worth telling.'],
+    'star-quiet':['The Quiet One','Not every beautiful thing announces itself. Some of the best ones simply keep you company.'],
+    'star-soup':['Soup Star','A small celestial body devoted to warmth, bread, and the proposition that dinner need not be complicated to be magnificent.'],
+    'star-late':['The Late Light','What arrives late is not necessarily less true. Some sunsets are merely taking the scenic route.'],
+    'star-wander':['Wanderer','No fixed orbit. No apology. It has places to go and is enjoying the going.'],
+    'star-laugh':['Laughing Star','A very old star, still amused by our solemn little plans. It recommends making room for the ridiculous.']
+  };
+  const dialog=document.getElementById('dialog'),title=document.getElementById('note-title'),body=document.getElementById('note-body');
+  document.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('click',()=>{const n=notes[el.dataset.note];if(!n)return;title.textContent=n[0];body.textContent=n[1];dialog.classList.add('open');document.getElementById('close').focus()}));
+  function closeDialog(){dialog.classList.remove('open')};document.getElementById('close').addEventListener('click',closeDialog);dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog()});
+</script>
+</body>
+</html>

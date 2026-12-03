@@ -6,6 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 import { SITES, getArchive, pointerId, publicPointer, requireThat, unseal, verifyPublicFiles } from './release.mjs';
+import { recordSource } from './source.mjs';
 
 export const CPANEL_REMOTE = 'ssh://dgreig@greig.org:2222/home3/dgreig/repositories/greig.ai';
 const configFiles = ['.cpanel.yml', '.github/site/cpanel_deploy.py'];
@@ -64,18 +65,30 @@ export async function deploy({ site, mode, release, expected, env = process.env 
     pointerId(expected) && pointerId(release), 'invalid_workflow_inputs');
   const pointer = inject.pointer ?? publicPointer;
   const current = await pointer(site);
-  requireThat(current.active === expected &&
-    (mode === 'preflight'
-      ? release === 'empty' && expected === 'empty'
-      : current.bootstrap && release !== expected && (mode === 'publish' ? release !== 'empty' : release === current.previous)),
-  'stale_or_invalid_release_request');
   const load = inject.load ?? (async target => unseal(site, target,
     await getArchive(site, target, env.GITHUB_TOKEN), env.GREIG_RELEASE_KEY));
-  const files = release === 'empty' ? [] : await load(release);
-  const request = { site, mode, release, expected, requestId: randomUUID(),
-    files: files.map(({ name, bytes }) => [name, bytes.toString('base64')]) };
+  const loadFiles = () => release === 'empty' ? [] : load(release);
+  const preflight = mode === 'preflight';
+  const validChange = current.bootstrap && release !== expected && (mode === 'rollback' || release !== 'empty');
   const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'greig-cpanel-'));
+  const finish = async (live, files, commit) => {
+    if (release !== 'empty') await (inject.verify ?? verifyPublicFiles)(live, files);
+    const result = { status: preflight ? 'ready' : 'verified', release, previous: expected, ...(commit && { commit }) };
+    if (!preflight && inject.record) result.sourceCommit = inject.record(scratch, { site, release, files }, env);
+    return result;
+  };
   try {
+    // A verified cPanel receipt makes it safe to retry the GitHub write without redeploying.
+    if (inject.record && !preflight && validChange && current.active === release &&
+        current.previous === expected && current.requestId) {
+      return await finish(current, await loadFiles());
+    }
+    requireThat(current.active === expected && (preflight
+      ? release === 'empty' && expected === 'empty'
+      : validChange && (mode === 'publish' || release === current.previous)), 'stale_or_invalid_release_request');
+    const files = await loadFiles();
+    const request = { site, mode, release, expected, requestId: randomUUID(),
+      files: files.map(({ name, bytes }) => [name, bytes.toString('base64')]) };
     const push = inject.push ?? gitTransport(scratch, env);
     const commit = push(request);
     const end = Date.now() + 180_000;
@@ -84,8 +97,7 @@ export async function deploy({ site, mode, release, expected, env = process.env 
       let live;
       try { live = await pointer(site); } catch { /* cPanel may still be running its deployment task. */ }
       if (live?.requestId === request.requestId && live.active === release && live.previous === expected) {
-        if (release !== 'empty') await (inject.verify ?? verifyPublicFiles)(live, files);
-        return { status: mode === 'preflight' ? 'ready' : 'verified', release, previous: expected, commit };
+        return await finish(live, files, commit);
       }
       await pause(4_000);
     }
@@ -98,7 +110,7 @@ export async function deploy({ site, mode, release, expected, env = process.env 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const { GREIG_SITE: site, GREIG_MODE: mode, GREIG_RELEASE: release, GREIG_EXPECTED: expected } = process.env;
-    process.stdout.write(JSON.stringify(await deploy({ site, mode, release, expected })) + '\n');
+    process.stdout.write(JSON.stringify(await deploy({ site, mode, release, expected }, { record: recordSource })) + '\n');
   } catch (error) {
     // Never print Git output, the release payload, or credentials to public Actions logs.
     console.error(/^[a-z0-9_]+$/.test(error.message) ? error.message : 'greig_deploy_failed');
