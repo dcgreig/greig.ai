@@ -1,0 +1,8 @@
+.editions {display:inline-flex;align-items:center;gap:2px;white-space:nowrap;font:12px/1 monospace;letter-spacing:.04em}
+.editions a {display:inline-grid;place-items:center;min-width:34px;min-height:34px;color:inherit;text-decoration:none;border:1px solid transparent;border-radius:50%}
+.editions a[aria-current] {border-color:currentColor}
+.editions a:hover,.editions a:focus-visible {text-decoration:underline;text-underline-offset:4px}
+.topbar .editions {color:#dccba8}
+.topbar .status {margin-left:auto;margin-right:2rem}
+@media(min-width:801px){.topbar .editions {margin-block:-8px}}
+@media(max-width:800px){.topbar .editions {margin-block:-7px}}
